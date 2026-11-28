@@ -4422,6 +4422,6 @@ ExoticPwnhammer: {
 }
 
 GutstoneWallItem: {
-	DisplayName: Gutstone Wall Item
+	DisplayName: Gutstone Wall
 	Tooltip: ""
 }
