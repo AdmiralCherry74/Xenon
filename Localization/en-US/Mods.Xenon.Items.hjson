@@ -16,7 +16,7 @@ FossilizedBlessing: {
 
 Scarlet: {
 	DisplayName: Scarlet
-	Tooltip: "'A Dented, Chipped and Dirty blade that served a hero well...'"
+	Tooltip: "'A dented, chipped and dirty blade that served a hero well...'"
 }
 
 VeinPiercer: {
@@ -57,7 +57,7 @@ MusicalAlbum1: {
 	DisplayName: Reject False Icons
 	Tooltip:
 		'''
-		'People often collect these Album's to either listen too or re-sell later. This one seems to be from a British Virtual Band.'
+		'People often collect these albums to either listen to or re-sell later. This one seems to be from a British Virtual Band.'
 		Valuable
 		'''
 }
