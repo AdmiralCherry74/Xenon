@@ -120,32 +120,30 @@ namespace Xenon.Content.NPCs.TownNPCs
             {
                 Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Blood);
             }
+        }
+        public override void OnKill()
+        {
+            // Retrieve the gore types. This NPC has shimmer and party variants for head, arm, and leg gore. (12 total gores)
+            string variant = "";
+            //if (NPC.IsShimmerVariant)
+            //    variant += "_Shimmer";
+            if (NPC.altTexture == 1)
+                variant += "_Party";
+            int hatGore = Mod.Find<ModGore>($"Baker_Gore_PartyChefHat").Type;
+            int headGore = Mod.Find<ModGore>($"Baker_Gore_Head").Type;
+            int armGore = Mod.Find<ModGore>($"Baker_Gore_Arm").Type;
+            int legGore = Mod.Find<ModGore>($"Baker_Gore_Leg").Type;
 
-            // Create gore when the NPC is killed.
-            if (Main.netMode != NetmodeID.Server && NPC.life <= 0)
+            // Spawn the gores. The positions of the arms and legs are lowered for a more natural look.
+            if (hatGore > 0)
             {
-                // Retrieve the gore types. This NPC has shimmer and party variants for head, arm, and leg gore. (12 total gores)
-                string variant = "";
-                //if (NPC.IsShimmerVariant)
-                //    variant += "_Shimmer";
-                if (NPC.altTexture == 1)
-                    variant += "_Party";
-                int hatGore = Mod.Find<ModGore>($"Baker_Gore_PartyChefHat").Type;
-                int headGore = Mod.Find<ModGore>($"Baker_Gore_Head").Type;
-                int armGore = Mod.Find<ModGore>($"Baker_Gore_Arm").Type;
-                int legGore = Mod.Find<ModGore>($"Baker_Gore_Leg").Type;
-
-                // Spawn the gores. The positions of the arms and legs are lowered for a more natural look.
-                if (hatGore > 0)
-                {
-                    Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, hatGore);
-                }
-                Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, headGore, 1f);
-                Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 20), NPC.velocity, armGore);
-                Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 20), NPC.velocity, armGore);
-                Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 34), NPC.velocity, legGore);
-                Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 34), NPC.velocity, legGore);
+                Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, hatGore);
             }
+            Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, headGore, 1f);
+            Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 20), NPC.velocity, armGore);
+            Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 20), NPC.velocity, armGore);
+            Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 34), NPC.velocity, legGore);
+            Gore.NewGore(NPC.GetSource_Death(), NPC.position + new Vector2(0, 34), NPC.velocity, legGore);
         }
         public override void OnSpawn(IEntitySource source)
         {

@@ -111,17 +111,24 @@ public class BiomeTileCounts : ModSystem
         
         int ogCorruptionTiles = Main.SceneMetrics.EvilTileCount;
         int ogCorrosionTiles = CorrosionTiles;
+        int ogCorrosionDesertTiles = CorrosionDesertTiles;
         int ogCrimsonTiles = Main.SceneMetrics.BloodTileCount;
         
         Main.SceneMetrics.HolyTileCount -= ogCorrosionTiles;
         CorrosionTiles -= ogHallowTiles;
-        
+
+        Main.SceneMetrics.HolyTileCount -= ogCorrosionDesertTiles;
+        CorrosionDesertTiles -= ogHallowTiles;
+
         Main.SceneMetrics.EvilTileCount -= ogSomnolentTiles;
         SomnolentTiles -= ogCorruptionTiles;
         
         CorrosionTiles -= ogSomnolentTiles;
         SomnolentTiles -= ogCorrosionTiles;
-        
+
+        CorrosionDesertTiles -= ogSomnolentTiles;
+        SomnolentTiles -= ogCorrosionDesertTiles;
+
         Main.SceneMetrics.BloodTileCount -= ogSomnolentTiles;
         SomnolentTiles -= ogCrimsonTiles;
 
@@ -133,6 +140,10 @@ public class BiomeTileCounts : ModSystem
         if (CorrosionTiles < 0)
         {
             CorrosionTiles = 0;
+        }
+        if (CorrosionDesertTiles < 0)
+        {
+            CorrosionDesertTiles = 0;
         }
         #endregion
     }

@@ -24,6 +24,13 @@ namespace Xenon.Content.NPCs.CorrosionMobs
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
         }
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
+            {
+            new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Xenon.Bestiary.FilthyMummy"))
+            });
+        }
         public override void SetDefaults()
         {
             NPC.CloneDefaults(NPCID.PigronCorruption);
@@ -37,14 +44,7 @@ namespace Xenon.Content.NPCs.CorrosionMobs
             NPC.npcSlots = 0.5f;
             AIType = NPCID.PigronCorruption;
             AnimationType = NPCID.PigronCorruption;
-            //SpawnModBiomes = [ModContent.GetInstance<Biomes.UndergroundContagionIce>().Type];
-        }
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            bestiaryEntry.Info.AddRange(
-            [
-                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Avalon.Bestiary.GreenPigron"))
-            ]);
+            SpawnModBiomes = [ModContent.GetInstance<Biomes.Corrosion.CorrosionIce>().Type];
         }
         public override void HitEffect(NPC.HitInfo hit)
         {

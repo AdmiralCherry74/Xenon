@@ -39,13 +39,13 @@ public class CorrosionDesert : ModBiome
     public override string MapBackground => BackgroundPath;
     public override int Music => MusicID.OtherworldlyCorruption;
     public override string BestiaryIcon => base.BestiaryIcon;
-    public override SceneEffectPriority Priority => SceneEffectPriority.BiomeMedium;
+    public override SceneEffectPriority Priority => SceneEffectPriority.BiomeHigh;
     public override int BiomeTorchItemType => ModContent.ItemType<CorrosionTorch>();
     public override int BiomeCampfireItemType => ModContent.ItemType<CorrosionCampfire>();
     public override ModWaterStyle WaterStyle => ModContent.Find<ModWaterStyle>("Xenon/CorrosionWaterStyle");
     public override bool IsBiomeActive(Player player)
     {
-        return ModContent.GetInstance<BiomeTileCounts>().CorrosionDesertTiles >= 300 && player.ZoneDesert;
+        return ModContent.GetInstance<BiomeTileCounts>().CorrosionDesertTiles >= 300;
     }
     public override ModSurfaceBackgroundStyle SurfaceBackgroundStyle
     {

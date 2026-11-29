@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using JetBrains.Annotations;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -196,10 +197,10 @@ public class JadeSquirrel : GemSquirrel
         {
             Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<JadeGemDust>(), 2 * hit.HitDirection, -2f);
         }
-        if (Main.netMode != NetmodeID.Server)
-        {
-            Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("JadeSquirrelGore").Type);
-        }
+    }
+    public override void OnKill()
+    {
+        Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("JadeSquirrelGore").Type);
     }
 }
 public class GarnetSquirrel : GemSquirrel
@@ -243,10 +244,10 @@ public class GarnetSquirrel : GemSquirrel
         {
             Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<GarnetGemDust>(), 2 * hit.HitDirection, -2f);
         }
-        if (Main.netMode != NetmodeID.Server)
-        {
-            Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("GarnetSquirrelGore").Type);
-        }
+    }
+    public override void OnKill()
+    {
+        Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("GarnetSquirrelGore").Type);
     }
 }
 public class LapisSquirrel : GemSquirrel
@@ -290,10 +291,10 @@ public class LapisSquirrel : GemSquirrel
         {
             Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<LapisGemDust>(), 2 * hit.HitDirection, -2f);
         }
-        if (Main.netMode != NetmodeID.Server)
-        {
-            Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("LapisSquirrelGore").Type);
-        }
+    }
+    public override void OnKill()
+    {
+        Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("LapisSquirrelGore").Type);
     }
 }
 public class FlintSquirrel : GemSquirrel
@@ -337,9 +338,9 @@ public class FlintSquirrel : GemSquirrel
         {
             Dust.NewDust(NPC.position, NPC.width, NPC.height, ModContent.DustType<FlintDust>(), 2 * hit.HitDirection, -2f);
         }
-        if (Main.netMode != NetmodeID.Server)
-        {
-            Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("FlintSquirrelGore").Type);
-        }
+    }
+    public override void OnKill()
+    {
+        Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity.RotatedByRandom(MathHelper.Pi / 16), Mod.Find<ModGore>("FlintSquirrelGore").Type);
     }
 }

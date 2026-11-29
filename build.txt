@@ -1,4 +1,4 @@
-displayName = Xenon: A mod for slower paced players
+displayName = Xenon
 author = AdmiralCherry74, Emeraldmanjoe
 version = 1.0.1
 modReferences = AltLibrary@2.1.0.7, ModLiquidLib

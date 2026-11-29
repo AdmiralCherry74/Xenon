@@ -39,14 +39,11 @@ public class RhyoliteSlimer : ModNPC
         BannerItem = ModContent.ItemType<Items.Placeable.Banner.RhyoliteSlimerBanner>();
         SpawnModBiomes = [ModContent.GetInstance<Rhyolite>().Type];
     }
-	public override void HitEffect(NPC.HitInfo hit)
-	{
-		if (NPC.life <= 0 && Main.netMode != NetmodeID.Server)
-		{
-			Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity * 0.8f, Mod.Find<ModGore>("RhyoliteSlimerWing").Type, 1f);
-			Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity * 0.8f, Mod.Find<ModGore>("RhyoliteSlimerWing").Type, 1f);
-		}
-	}
+    public override void OnKill()
+    {
+        Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity * 0.8f, Mod.Find<ModGore>("RhyoliteSlimerWing").Type, 1f);
+        Gore.NewGore(NPC.GetSource_FromThis(), NPC.position, NPC.velocity * 0.8f, Mod.Find<ModGore>("RhyoliteSlimerWing").Type, 1f);
+    }
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
     {
         bestiaryEntry.Info.AddRange(
