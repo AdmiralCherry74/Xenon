@@ -4429,5 +4429,5 @@ GutstoneWallItem: {
 
 CombustionGelCanister: {
 	DisplayName: Combustion Gel Canister
-	Tooltip: "Flames may explode when hitting an enemy"
+	Tooltip: Flames may explode when hitting an enemy
 }
