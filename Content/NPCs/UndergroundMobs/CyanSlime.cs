@@ -13,6 +13,7 @@ namespace Xenon.Content.NPCs.UndergroundMobs
 {
     public class CyanSlime : ModNPC
     {
+        public override string Texture => "Terraria/Images/NPC_1";
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 2;
@@ -28,6 +29,8 @@ namespace Xenon.Content.NPCs.UndergroundMobs
 
         public override void SetDefaults()
         {
+            NPC.color = new Color(0, 255, 255, 100);
+
             NPC.width = 32;
             NPC.height = 22;
             NPC.damage = 14;

@@ -13,6 +13,8 @@ namespace Xenon.Content.NPCs.UndergroundMobs
 {
     public class IndigoSlime : ModNPC
     {
+        public override string Texture => "Terraria/Images/NPC_1";
+
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 2;
@@ -28,6 +30,8 @@ namespace Xenon.Content.NPCs.UndergroundMobs
 
         public override void SetDefaults()
         {
+            NPC.color = new Color(60, 0, 255, 100);
+
             NPC.width = 28;
             NPC.height = 21;
             NPC.scale = 1.15f;

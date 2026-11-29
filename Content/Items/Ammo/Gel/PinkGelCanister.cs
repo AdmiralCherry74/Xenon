@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 using Xenon.Content.Items.Materials.BarsGems;
 using Xenon.Content.Items.Materials.BarsGems.PreHardBars;
 using Xenon.Content.Projectiles.Ranged.Ammo.Bullet;
+using Xenon.Content.Projectiles.Ranged.Ammo.Flames;
 
 namespace Xenon.Content.Items.Ammo.Gel;
 
@@ -25,9 +26,10 @@ public class PinkGelCanister : ModItem
         Item.damage = 4;
         Item.knockBack = 0.1f;
         Item.shootSpeed = 2;
+        Item.shoot = ModContent.ProjectileType<PinkFlames>();
 
         Item.consumable = true;
-        Item.value = Item.sellPrice(0, 0, 0, 3);
+        Item.value = Item.sellPrice(0, 0, 0, 5);
         Item.ammo = AmmoID.Gel;
     }
 

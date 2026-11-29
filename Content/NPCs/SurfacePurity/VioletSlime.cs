@@ -13,6 +13,7 @@ namespace Xenon.Content.NPCs.SurfacePurity
 {
     public class VioletSlime : ModNPC
     {
+        public override string Texture => "Terraria/Images/NPC_1";
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 2;
@@ -28,12 +29,15 @@ namespace Xenon.Content.NPCs.SurfacePurity
 
         public override void SetDefaults()
         {
+            NPC.color = new Color(180, 100, 255, 100);
+
             NPC.width = 32;
             NPC.height = 22;
             NPC.damage = 11;
             NPC.defense = 3;
             NPC.lifeMax = 37;
-            NPC.alpha = 100;
+            NPC.Opacity = 0.6f;
+            NPC.alpha = 153;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.value = 30;
@@ -71,7 +75,7 @@ namespace Xenon.Content.NPCs.SurfacePurity
                 for (int i = 0; i < 30; i++)
                 {
                     int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.t_Slime, 16, 94, 135, default, Main.rand.NextFloat(1, 1.2f));
-                    Main.dust[d].color = new Color(130, 5, 59);
+                    Main.dust[d].color = new Color(180, 100, 255);
                     Main.dust[d].velocity = new Vector2(Main.rand.NextFloat(-1.5f, 5) * MathHelper.Clamp(NPC.velocity.X, -1, 1), Main.rand.NextFloat(-1, -5));
                 }
             }
@@ -79,7 +83,7 @@ namespace Xenon.Content.NPCs.SurfacePurity
                 for (int i = 0; i < Math.Min(hit.Damage / 3, 30) + 1; i++)
                 {
                     int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.t_Slime, 16, 94, 135, default, Main.rand.NextFloat(1, 1.2f));
-                    Main.dust[d].color = new Color(130, 5, 59);
+                    Main.dust[d].color = new Color(180, 100, 255);
                     Main.dust[d].velocity = new Vector2(Main.rand.NextFloat(-1.3f, 4) * MathHelper.Clamp(NPC.velocity.X, -1, 1), Main.rand.NextFloat(-1, -3));
                 }
         }

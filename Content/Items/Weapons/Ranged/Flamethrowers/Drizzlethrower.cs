@@ -5,8 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Xenon.Content.Items.Ammo.Gel;
-using Xenon.Content.Projectiles.Magic.SpellBookProj;
-using Xenon.Content.Projectiles.Ranged.Flames;
+using Xenon.Content.Projectiles.Ranged.Ammo.Flames;
 
 namespace Xenon.Content.Items.Weapons.Ranged.Flamethrowers
 {
@@ -30,12 +29,12 @@ namespace Xenon.Content.Items.Weapons.Ranged.Flamethrowers
             Item.ArmorPenetration = 5;
             Item.knockBack = 0.5f;
             Item.crit = -2;
-            Item.shoot = ProjectileID.Flames;
+            Item.shoot = ModContent.ProjectileType<LightFlames>();
             Item.shootSpeed = 4.5f;
             Item.noMelee = true;
             Item.value = 20000;
             Item.UseSound = SoundID.Item34;
-            Item.rare = ItemRarityID.Green;
+            Item.rare = ItemRarityID.Blue;
             Item.useAmmo = AmmoID.Gel;
     
         }
