@@ -71,15 +71,15 @@ namespace Xenon.Content.Projectiles.Ranged.Ammo.Flames
 			if (Projectile.localAI[0] >= (float)num) {
 				Projectile.velocity *= 0.95f;
 			}
-			bool flag = Projectile.ai[0] == 1f;
+			//bool flag = Projectile.ai[0] == 1f;
 			int num4 = 50;
 			int num5 = num4;
-			if (flag) {
+			/*if (flag) {
 				num4 = 0;
 				num5 = num;
-			}
+			}*/
 			if (Projectile.localAI[0] < (float)num5 && Main.rand.NextFloat() < 0.25f) {
-				short num6 = (short)(flag ? 135 : 6);
+				short num6 = (short)(/*flag ? 135 :*/ 6);
 				Dust dust = Dust.NewDustDirect(Projectile.Center + Main.rand.NextVector2Circular(60f, 60f) * Utils.Remap(Projectile.localAI[0], 0f, 72f, 0.5f, 1f), 4, 4, num6, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100);
 				if (Main.rand.NextBool(4)) {
 					dust.noGravity = true;
@@ -146,7 +146,7 @@ namespace Xenon.Content.Projectiles.Ranged.Ammo.Flames
 		}
 
 		public override bool PreDraw(ref Color lightColor) {
-			bool flag = Projectile.ai[0] == 1f;
+			//bool flag = Projectile.ai[0] == 1f;
 			float num = 60f;
 			float num10 = 12f;
 			float fromMax = num + num10;
@@ -160,7 +160,7 @@ namespace Xenon.Content.Projectiles.Ranged.Ammo.Flames
 			float num2 = Math.Min(Projectile.localAI[0], 20f);
 			float num3 = Utils.Remap(Projectile.localAI[0], 0f, fromMax, 0f, 1f);
 			float num4 = Utils.Remap(num3, 0.2f, 0.5f, 0.25f, 1f);
-			Rectangle rectangle = ((!flag) ? value.Frame(1, verticalFrames, 0, 3) : value.Frame(1, verticalFrames, 0, (int)Utils.Remap(num3, 0.5f, 1f, 3f, 5f)));
+			Rectangle rectangle = (/*(!flag) ? */value.Frame(1, verticalFrames, 0, 3)/* : value.Frame(1, verticalFrames, 0, (int)Utils.Remap(num3, 0.5f, 1f, 3f, 5f))*/);
 			/*if (!(num3 < 1f)) {
 				return;
 			}*/
@@ -171,12 +171,12 @@ namespace Xenon.Content.Projectiles.Ranged.Ammo.Flames
 					Vector2 vector = Projectile.Center - Main.screenPosition + Projectile.velocity * (0f - num2) * num5;
 					Color color5 = val * num6;
 					Color color6 = color5;
-					if (!flag) {
+					//if (!flag) {
 						color6.G = (byte)(int)(color6.G / 2);
 						color6.B = (byte)(int)(color6.B / 2);
 						color6.A = ((byte)Math.Min((float)(int)(color5.A) + 80f * num6, 255f));
 						Utils.Remap(Projectile.localAI[0], 20f, fromMax, 0f, 1f);
-					}
+					//}
 					float num7 = 1f / num14 * (num5 + 1f);
 					float num8 = Projectile.rotation + num5 * ((float)Math.PI / 2f) + Main.GlobalTimeWrappedHourly * num7 * 2f;
 					float num9 = Projectile.rotation - num5 * ((float)Math.PI / 2f) - Main.GlobalTimeWrappedHourly * num7 * 2f;
@@ -186,10 +186,10 @@ namespace Xenon.Content.Projectiles.Ranged.Ammo.Flames
 							Main.EntitySpriteDraw(value, vector, rectangle, color6 * num15, num9, rectangle.Size() / 2f, num4, (SpriteEffects)0);
 							break;
 						case 1:
-							if (!flag) {
+							//if (!flag) {
 								Main.EntitySpriteDraw(value, vector + Projectile.velocity * (0f - num2) * num14 * 0.2f, rectangle, color5 * num15 * 0.25f, num8 + (float)Math.PI / 2f, rectangle.Size() / 2f, num4 * 0.75f, (SpriteEffects)0);
 								Main.EntitySpriteDraw(value, vector, rectangle, color5 * num15, num9 + (float)Math.PI / 2f, rectangle.Size() / 2f, num4 * 0.75f, (SpriteEffects)0);
-							}
+							//}
 							break;
 					}
 				}
