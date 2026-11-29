@@ -4360,6 +4360,7 @@ HellfireSparker: {
 		'''
 		Uses gel for ammo
 		Ignores 10 points of enemy Defense
+		Sets enemies ablaze with Hellfire
 		"That's a spicy meat-a-ball!"
 		'''
 }
@@ -4370,7 +4371,7 @@ GelCanister: {
 }
 
 PinkGelCanister: {
-	Tooltip: Allows greater reach on flamethrowers
+	Tooltip: Flames bounce off of surfaces.
 	DisplayName: Pink Gel Canister
 }
 
@@ -4424,4 +4425,9 @@ ExoticPwnhammer: {
 GutstoneWallItem: {
 	DisplayName: Gutstone Wall
 	Tooltip: ""
+}
+
+CombustionGelCanister: {
+	DisplayName: Combustion Gel Canister
+	Tooltip: "Flames may explode when hitting an enemy"
 }
