@@ -28,7 +28,8 @@ public class TapeWormHead : WormHead
             CustomTexturePath = Texture + "_Bestiary",
             Position = new Vector2(55f, 18f),
             PortraitPositionXOverride = 10f,
-            PortraitPositionYOverride = 11f
+            PortraitPositionYOverride = 11f,
+            Hide = true
         };
         NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, drawModifier);
         NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;

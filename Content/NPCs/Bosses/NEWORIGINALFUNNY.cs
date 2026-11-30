@@ -20,7 +20,13 @@ namespace Xenon.Content.NPCs.Bosses
             {
                 Velocity = 1f
             };
-            NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
+            
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers
+            {
+                Hide = true
+            });
+
+            
         }
 
         public override void SetDefaults()

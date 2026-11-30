@@ -59,7 +59,7 @@ namespace Xenon.Content.NPCs.CorrosionMobs
             {
                 for (int num730 = 0; num730 < hit.Damage / (double)NPC.lifeMax * 50.0; num730++)
                 {
-                    int num731 = Dust.NewDust(NPC.position, NPC.width, NPC.height, 31, 0f, 0f, 0, default, 1.5f);
+                    int num731 = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Smoke, 0f, 0f, 0, default, 1.5f);
                     Dust dust = Main.dust[num731];
                     dust.velocity *= 2f;
                     Main.dust[num731].noGravity = true;
@@ -68,7 +68,7 @@ namespace Xenon.Content.NPCs.CorrosionMobs
             }
             for (int num732 = 0; num732 < 20; num732++)
             {
-                int num733 = Dust.NewDust(NPC.position, NPC.width, NPC.height, 31, 0f, 0f, 0, default, 1.5f);
+                int num733 = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Smoke, 0f, 0f, 0, default, 1.5f);
                 Dust dust = Main.dust[num733];
                 dust.velocity *= 2f;
                 Main.dust[num733].noGravity = true;

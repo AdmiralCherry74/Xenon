@@ -21,6 +21,11 @@ namespace Xenon.Content.NPCs.AutumnMobs
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Bleeding] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Poisoned] = true;
             NPCID.Sets.SpecificDebuffImmunity[Type][ModContent.BuffType<Sapped>()] = true;
+
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers
+            {
+                Hide = true
+            });
         }
 
         public override void SetDefaults()

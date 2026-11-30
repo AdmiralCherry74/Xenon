@@ -20,7 +20,7 @@ namespace Xenon.Content.NPCs.CorrosionMobs
                 Position = new Vector2(10, 5),
                 PortraitPositionXOverride = 0,
                 PortraitPositionYOverride = -12,
-                Velocity = 1f // Draws the NPC in the bestiary as if its walking +1 tiles in the x direction
+                Velocity = 1f  // Draws the NPC in the bestiary as if its walking +1 tiles in the x direction
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
         }
@@ -34,7 +34,7 @@ namespace Xenon.Content.NPCs.CorrosionMobs
         public override void SetDefaults()
         {
             NPC.CloneDefaults(NPCID.PigronCorruption);
-            NPC.aiStyle = 2;
+            NPC.aiStyle = NPCAIStyleID.DemonEye;
             NPC.damage = 70;
             NPC.defense = 16;
             NPC.lifeMax = 210;

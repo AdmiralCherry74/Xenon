@@ -27,6 +27,11 @@ namespace Xenon.Content.NPCs.Bosses.StomachOfCthulhu
             {
                 ChainTexture = ModContent.Request<Texture2D>("Xenon/Content/NPCs/Bosses/StomachOfCthulhu/StomachOfCthulhuChain", AssetRequestMode.AsyncLoad);
             }
+            NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
+            {
+                Hide = true
+            };
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
         }
 
         public static int ShotDamage = 55; // 220

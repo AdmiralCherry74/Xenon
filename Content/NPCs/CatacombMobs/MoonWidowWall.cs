@@ -20,7 +20,8 @@ namespace Xenon.Content.NPCs.CatacombMobs
 
             NPCID.Sets.NPCBestiaryDrawModifiers value = new()
             {
-                Velocity = 1f
+                Velocity = 1f,
+                Hide = true
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
         }
