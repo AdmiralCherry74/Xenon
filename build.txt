@@ -1,6 +1,6 @@
 displayName = Xenon
 author = AdmiralCherry74, Emeraldmanjoe
-version = 1.0.1
+version = 1.0.1.1
 modReferences = AltLibrary@2.1.0.7, ModLiquidLib
 weakReferences = Avalon, TheConfectionRebirth, CalamityFables, MagicStorage
 buildIgnore = .vs\*, Properties\*, *.tmp, *.csproj, *.user, obj\*, bin\*, lib\*, *.config, .git\*, .github\*, *.md, .editorconfig, .gitignore, .gitattributes
