@@ -4431,3 +4431,23 @@ CombustionGelCanister: {
 	DisplayName: Combustion Gel Canister
 	Tooltip: Flames may explode when hitting an enemy
 }
+
+GreenPresentBlockItem: {
+	DisplayName: Green Present Block
+	Tooltip: ""
+}
+
+RedPresentBlockItem: {
+	DisplayName: Red Present Block
+	Tooltip: ""
+}
+
+TheGreatBigMouthPaintingItem: {
+	DisplayName: The Great Big Mouth Painting Item
+	Tooltip: ""
+}
+
+TheTeacherPaintingItem: {
+	DisplayName: The Teacher Painting Item
+	Tooltip: ""
+}
